@@ -4,11 +4,13 @@ import com.romch33tos.accesscontrol.domain.model.AccessRule
 import com.romch33tos.accesscontrol.domain.model.ResourcePath
 import com.romch33tos.accesscontrol.domain.repository.RuleRepository
 import com.romch33tos.accesscontrol.domain.service.EffectiveRuleResolver
+import org.springframework.context.annotation.Profile
 import org.springframework.stereotype.Repository
 import java.sql.SQLException
 import javax.sql.DataSource
 
 @Repository
+@Profile("!jpa")
 class JdbcRuleRepository(
   private val dataSource: DataSource,
   private val resolver: EffectiveRuleResolver
