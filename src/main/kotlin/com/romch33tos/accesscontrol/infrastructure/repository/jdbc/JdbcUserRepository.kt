@@ -6,12 +6,14 @@ import com.romch33tos.accesscontrol.domain.model.User
 import com.romch33tos.accesscontrol.domain.repository.UserRepository
 import com.romch33tos.accesscontrol.domain.service.PasswordHasher
 import com.romch33tos.accesscontrol.infrastructure.utils.hexToBytes
+import org.springframework.context.annotation.Profile
 import org.springframework.stereotype.Repository
 import java.security.MessageDigest
 import java.sql.SQLException
 import javax.sql.DataSource
 
 @Repository
+@Profile("!jpa")
 class JdbcUserRepository(
   private val dataSource: DataSource,
   private val hasher: PasswordHasher
