@@ -2,11 +2,13 @@ package com.romch33tos.accesscontrol.infrastructure.repository.jdbc
 
 import com.romch33tos.accesscontrol.domain.model.Resource
 import com.romch33tos.accesscontrol.domain.repository.ResourceRepository
+import org.springframework.context.annotation.Profile
 import org.springframework.stereotype.Repository
 import java.sql.SQLException
 import javax.sql.DataSource
 
 @Repository
+@Profile("!jpa")
 class JdbcResourceRepository(
   private val dataSource: DataSource
 ) : ResourceRepository {
