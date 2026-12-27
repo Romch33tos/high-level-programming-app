@@ -32,7 +32,7 @@ class CliRunner(
       exitProcess(ExitCode.HELP.code)
     }
 
-    val argsMap = parser.parse(args.copyOf())
+    val argsMap = parser.parse(arrayOf(*args))
     if (argsMap == null) {
       log.warn("Failed to parse CLI arguments")
       HelpPrinter.print()
