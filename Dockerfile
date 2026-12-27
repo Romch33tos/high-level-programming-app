@@ -1,7 +1,13 @@
-FROM eclipse-temurin:17-jre-alpine
-
+FROM maven:3.9-eclipse-temurin-17 AS build
 WORKDIR /app
+COPY pom.xml .
+COPY .mvn .mvn
+COPY mvnw .
+RUN chmod +x mvnw
+COPY src src
+RUN ./mvnw -B clean package -DskipTests
 
-COPY target/access-control-app-*.jar app.jar
-
+FROM eclipse-temurin:17-jre-alpine
+WORKDIR /app
+COPY --from=build /app/target/access-control-app-1.0.0.jar app.jar
 ENTRYPOINT ["java", "-jar", "app.jar"]
