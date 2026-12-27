@@ -31,7 +31,7 @@ jobs:
       run: ./mvnw -B test
 
     - name: Run Integration Tests
-      run: echo "Integration tests skipped"
+      run: ./scripts/integration_test.sh
 
     - name: Build Docker image
       run: |
