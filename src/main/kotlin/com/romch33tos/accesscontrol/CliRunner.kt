@@ -10,8 +10,7 @@ import com.romch33tos.accesscontrol.presentation.cli.CliRequestMapper
 import com.romch33tos.accesscontrol.presentation.cli.ExitCode
 import com.romch33tos.accesscontrol.presentation.cli.HelpPrinter
 import org.slf4j.LoggerFactory
-import org.springframework.boot.ApplicationArguments
-import org.springframework.boot.ApplicationRunner
+import org.springframework.boot.CommandLineRunner
 import org.springframework.stereotype.Component
 import kotlin.system.exitProcess
 
@@ -20,12 +19,12 @@ class CliRunner(
   private val parser: CliParser,
   private val mapper: CliRequestMapper,
   private val service: AccessService
-) : ApplicationRunner {
+) : CommandLineRunner {
 
   private val log = LoggerFactory.getLogger(CliRunner::class.java)
 
-  override fun run(args: ApplicationArguments) {
-    val arguments = args.sourceArgs.toList()
+  override fun run(vararg args: String) {
+    val arguments = args.toList()
 
     if (arguments.isEmpty() || arguments.contains("-h") || arguments.contains("--help")) {
       log.info("Requested help")
@@ -33,7 +32,7 @@ class CliRunner(
       exitProcess(ExitCode.HELP.code)
     }
 
-    val argsMap = parser.parse(arguments.toTypedArray())
+    val argsMap = parser.parse(arrayOf(*args))
     if (argsMap == null) {
       log.warn("Failed to parse CLI arguments")
       HelpPrinter.print()
